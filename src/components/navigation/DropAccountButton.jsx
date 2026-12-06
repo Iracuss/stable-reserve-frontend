@@ -11,12 +11,6 @@ export default function DropAccountButton({setIsOpen}) {
         nav("/me");
         console.log("clicked view account");
     }
-    
-    const handleLogout = () => {
-        setIsOpen(false);
-        nav("/");
-        logoutUser();
-    }
 
     return (
         <div className="flex flex-col w-full">

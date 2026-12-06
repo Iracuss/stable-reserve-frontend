@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/UseAuth";
-import { useState } from "react";
-import DropAccountButton from "./DropAccountButton";
+import { useNavigate } from "react-router-dom";
 
 export default function AccountButton() {
-    const [isOpen, setIsOpen] = useState(false);
-    const {user} = useAuth();
+    const {user, logoutUser} = useAuth();
+    const nav = useNavigate();
+
+    const handleLogout = () => {
+        nav("/");
+        logoutUser();
+        console.log("logged user out")
+    }
 
     return (
         <div className="relative">
@@ -18,17 +23,20 @@ export default function AccountButton() {
                 </Link> :
                 <>
                     <div className="relative inline-block">
-                        <button onClick={() => setIsOpen(!isOpen)}
-                            className={`inline-block text-xl font-semibold text-white bg-black py-2 px-12 hover:bg-gray-800 active:bg-gray-700 transition-colors ${isOpen ? 'rounded-t-xl' : 'rounded-xl'}`}
+
+                        {/* This needs to go to the account page from now on */}
+                        <button 
+                            onClick={() => {nav("/me")}}
+                            className={`inline-block text-xl rounded-md font-semibold text-white bg-black py-2 px-12 hover:bg-gray-800 active:bg-gray-700 transition-colors`}
                         >
                             {user.username}
                         </button>
-
-                        {isOpen && (
-                            <div className="absolute top-full w-full right-0 overflow-hidden z-50">
-                                <DropAccountButton setIsOpen={setIsOpen} />
-                            </div>
-                        )}
+                        <button
+                            onClick={handleLogout}
+                            className="text-xl font-semibold text-gray-800 active:text-gray-700 hover:border-b-2 transition-colors"
+                        >
+                            Logout
+                        </button>
                     </div>
                 </>
             }
