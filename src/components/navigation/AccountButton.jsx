@@ -17,7 +17,7 @@ export default function AccountButton() {
             {!user ? 
                 <Link
                     to="/auth"
-                    className="inline-block text-xl font-semibold text-white bg-black rounded-xl py-2 px-12 hover:bg-gray-800 active:bg-gray-700 transition-colors"
+                    className="inline-block text-xl font-semibold text-white bg-black rounded-md py-2 px-12 hover:bg-gray-800 active:bg-gray-700 transition-colors"
                 >
                     Login
                 </Link> :
@@ -33,7 +33,7 @@ export default function AccountButton() {
                         </button>
                         <button
                             onClick={handleLogout}
-                            className="text-xl font-semibold text-gray-800 active:text-gray-700 hover:border-b-2 transition-colors"
+                            className="text-xl font-semibold text-gray-800 active:text-gray-700 hover:border-b-2 transition-colors pl-8"
                         >
                             Logout
                         </button>

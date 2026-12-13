@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import StableCard from "../components/stables/StableCard";
+import StableContainer from "../components/stables/StableContainer";
 import { deleteStable, getAllUserStables } from "../api/stableService";
 
 import CreateStableForm from "../components/stables/CreateStableForm";
@@ -102,10 +103,10 @@ export default function StablesPage() {
     const isDefaultView = !isCreating && !editingStable;
 
     return (
-        <div className="flex flex-col w-full h-full p-8 gap-8 justify-between bg-gray-50 overflow-hidden">
+        <div className="flex flex-col w-full h-full p-8 gap-8 justify-between bg-gray-100 overflow-hidden">
             
             {/* MAIN VIEWPORT */}
-            <div className="flex flex-col border border-gray-200 bg-white shadow-md rounded-4xl flex-1 min-h-0 w-full p-8 gap-4 overflow-y-auto">
+            {/* <div className="flex flex-col border border-gray-200 bg-white shadow-md rounded-4xl flex-1 min-h-0 w-full p-8 gap-4 overflow-y-auto"> */}
                 {isCreating ? (
                         <CreateStableForm
                             onCreate={handleCreate}
@@ -122,14 +123,15 @@ export default function StablesPage() {
                         <h2 className="text-2xl font-bold mb-2">My Stables</h2>
                         {stables.length > 0 ? (
                             stables.map((stable) => (
-                                <StableCard 
-                                    key={stable.id}
-                                    stable={stable} 
-                                    onEdit={handleEdit}
-                                    onDelete={handleDeleteClick}
-                                    onLeave={handleLeave}
-                                    onInvite={handleInvite}
-                                />
+                                // <StableCard 
+                                //     key={stable.id}
+                                //     stable={stable} 
+                                //     onEdit={handleEdit}
+                                //     onDelete={handleDeleteClick}
+                                //     onLeave={handleLeave}
+                                //     onInvite={handleInvite}
+                                // />
+                                <StableContainer />
                             ))
                         ) : (
                             <div className="flex justify-center items-center h-full text-gray-500 italic">
@@ -138,7 +140,7 @@ export default function StablesPage() {
                         )}
                     </>
                 )}
-            </div>
+            {/* </div> */}
 
             {/* BOTTOM ACTION BUTTON */}
             <div className="flex justify-center items-center px-12 shrink-0">

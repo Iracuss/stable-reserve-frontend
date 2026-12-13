@@ -100,11 +100,11 @@ export default function StableCard({ stable, onEdit, onDelete, onInvite, onLeave
     return (
         <div 
             onClick={handleCardClick}
-            className="shrink-0 flex flex-col w-full bg-white rounded-2xl border border-gray-200 shadow-sm hover:border-blue-300 hover:shadow-md transition-all cursor-pointer overflow-hidden group"
+            className="shrink-0 flex flex-col w-full bg-white hover:border-blue-300 hover:shadow-md transition-all cursor-pointer overflow-hidden group"
         >
             {/* MAIN CARD ROW */}
-            <div className="flex w-full px-8 py-6 items-center justify-between">
-                <div className="flex flex-col gap-1 w-1/3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left px-8 border">
+                <div className="flex flex-col gap-1 w-1/2">
                     <div className="flex items-center gap-3">
                         <h1 className="text-2xl font-bold text-gray-900 group-hover:text-blue-700 transition-colors">
                             {stable.name}

@@ -19,7 +19,7 @@ export default function LandingPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left px-8">
                     
                     {/* Feature 1 */}
-                    <div className="bg-white p-8 border hover:shadow-md">
+                    <div className="bg-white p-8 border hover:shadow-md rounded-md">
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Automated Health Alerts</h3>
                         <p className="text-gray-500">
                             Never miss an appointment. Set custom schedules and get automated email notifications when your horses are overdue for Coggins tests or Farrier visits.
@@ -27,7 +27,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Feature 2 */}
-                    <div className="bg-white p-8 border hover:shadow-md">
+                    <div className="bg-white p-8 border hover:shadow-md rounded-md">
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Team Management</h3>
                         <p className="text-gray-500">
                             Keep your whole team on the same page. Easily invite staff, assign manager roles, and oversee all your stable members from a single dashboard.
@@ -35,7 +35,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Feature 3 */}
-                    <div className="bg-white p-8 border hover:shadow-md">
+                    <div className="bg-white p-8 border hover:shadow-md rounded-md">
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Centralized Dashboard</h3>
                         <p className="text-gray-500">
                             Whether you manage one private barn or multiple commercial facilities, organize everything in one clean, easy-to-use interface.
